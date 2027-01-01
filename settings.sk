@@ -1,0 +1,4 @@
+# Settings
+command /fov <fov: integer>:
+	trigger:
+		set {settings::fov::%player%} to {_fov}

@@ -1,0 +1,31 @@
+# UI O.o
+command /ui:
+	trigger:
+		summon text display at player's position in the player's instance:
+			before spawn:
+				set display text of entity to "Hello World!"
+			after spawn:
+				add entity to {entities::*}
+				teleport entity to vector(0, 1.5, 0)
+
+command /wall:
+	trigger:
+		set block at position(0, 0, 0) to stone in the player's instance
+		set all blocks within position(2, -1, 0) and position(-2, 1, 0) to stone
+
+command /kill:
+	trigger:
+		loop {entities::*}:
+			kill loop-value
+			delete {entities::%loop-index%}
+
+command /killall:
+	trigger:
+		loop all entities:
+			if loop-entity is not the player:
+				kill loop-entity
+
+command /exactspawn:
+	trigger:
+		# Literally just x 0 y 0 z 0 yaw 0 pitch 0 iirc
+		teleport the player to position(0, 0, 0, 0, 0)
